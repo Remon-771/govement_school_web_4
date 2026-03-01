@@ -349,4 +349,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**Professional School Management System** - Built with ❤️ for educational excellence
+**Professional School Management System** - Built with ❤️ for educational excellence# GOVEMENT_SCHOOL
