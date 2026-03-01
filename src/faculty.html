@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - Government Public School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-xl flex items-center justify-center mr-3">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Faculty Dashboard</h1>
+                        <p class="text-sm text-gray-600">Government Public School</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="facultyName" class="text-gray-700 font-medium"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">Welcome to Faculty Portal</h1>
+                <p class="text-blue-100">Manage your classes, students, and academic resources</p>
+            </div>
+        </div>
+
+        <!-- Faculty Info Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4">Faculty Information</h2>
+                    <div id="facultyInfo" class="space-y-3">
+                        <!-- Faculty info will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Stats</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Department:</span>
+                            <span id="facultyDepartment" class="font-medium text-gray-900">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Role:</span>
+                            <span id="facultyRole" class="font-medium text-gray-900">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Experience:</span>
+                            <span id="facultyExperience" class="font-medium text-gray-900">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Class Management -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Class Management</h3>
+                <p class="text-gray-600 text-sm">Manage your classes and schedules</p>
+            </div>
+
+            <!-- Student Records -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Student Records</h3>
+                <p class="text-gray-600 text-sm">View and manage student information</p>
+            </div>
+
+            <!-- Attendance -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-violet-500 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Attendance</h3>
+                <p class="text-gray-600 text-sm">Track student attendance</p>
+            </div>
+
+            <!-- Resources -->
+            <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Resources</h3>
+                <p class="text-gray-600 text-sm">Access teaching materials</p>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Welcome to the Faculty Portal!</p>
+                        <p class="text-xs text-gray-600">Your account has been successfully created.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Faculty Dashboard JavaScript
+        class FacultyDashboard {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.loadFacultyInfo();
+                this.checkAuthentication();
+            }
+
+            checkAuthentication() {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                
+                if (!currentUser || !currentUser.facultyData) {
+                    // Redirect to login if not authenticated
+                    window.location.href = 'login.html';
+                    return;
+                }
+            }
+
+            loadFacultyInfo() {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                
+                if (currentUser && currentUser.facultyData) {
+                    const faculty = currentUser.facultyData;
+                    
+                    // Update faculty name in header
+                    document.getElementById('facultyName').textContent = `${faculty.firstName} ${faculty.lastName}`;
+                    
+                    // Update department, role, and experience
+                    document.getElementById('facultyDepartment').textContent = this.formatDepartment(faculty.department);
+                    document.getElementById('facultyRole').textContent = this.formatRole(faculty.role);
+                    document.getElementById('facultyExperience').textContent = faculty.experience;
+                    
+                    // Update faculty info section
+                    const facultyInfo = document.getElementById('facultyInfo');
+                    facultyInfo.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <span class="text-gray-600">Full Name:</span>
+                                <span class="font-medium text-gray-900 ml-2">${faculty.firstName} ${faculty.lastName}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Faculty ID:</span>
+                                <span class="font-medium text-gray-900 ml-2">${faculty.facultyId}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Email:</span>
+                                <span class="font-medium text-gray-900 ml-2">${faculty.email}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Phone:</span>
+                                <span class="font-medium text-gray-900 ml-2">${faculty.phone}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Qualification:</span>
+                                <span class="font-medium text-gray-900 ml-2">${this.formatQualification(faculty.qualification)}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">Joining Date:</span>
+                                <span class="font-medium text-gray-900 ml-2">${new Date(faculty.joiningDate).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                        ${faculty.specialization ? `
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <span class="text-gray-600">Specialization:</span>
+                                <p class="text-gray-900 mt-1">${faculty.specialization}</p>
+                            </div>
+                        ` : ''}
+                    `;
+                }
+            }
+
+            formatDepartment(department) {
+                const departments = {
+                    'mathematics': 'Mathematics',
+                    'science': 'Science',
+                    'english': 'English',
+                    'social-studies': 'Social Studies',
+                    'physical-education': 'Physical Education',
+                    'arts': 'Arts',
+                    'computer-science': 'Computer Science',
+                    'administration': 'Administration',
+                    'library': 'Library',
+                    'counseling': 'Counseling'
+                };
+                return departments[department] || department;
+            }
+
+            formatRole(role) {
+                const roles = {
+                    'teacher': 'Teacher',
+                    'admin': 'Administrator',
+                    'support': 'Support Faculty',
+                    'coordinator': 'Coordinator',
+                    'principal': 'Principal'
+                };
+                return roles[role] || role;
+            }
+
+            formatQualification(qualification) {
+                const qualifications = {
+                    'bachelors': "Bachelor's Degree",
+                    'masters': "Master's Degree",
+                    'phd': 'PhD',
+                    'diploma': 'Diploma',
+                    'certificate': 'Certificate'
+                };
+                return qualifications[qualification] || qualification;
+            }
+        }
+
+        // Global logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new FacultyDashboard();
+        });
+    </script>
+</body>
+</html>

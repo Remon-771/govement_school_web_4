@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Government Public School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Government Public School</h1>
+                            <p class="text-xs sm:text-sm text-gray-600">Secure Login Portal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-600 hover:text-violet-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="student.html" class="text-gray-600 hover:text-violet-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Student Portal</a>
+                        <a href="login.html" class="text-violet-600 bg-violet-100 px-3 py-2 rounded-md text-sm font-medium">Login</a>
+                        <a href="admission.html" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-violet-700 hover:to-fuchsia-700 transition-all duration-300">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-violet-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Login Section -->
+        <section class="relative min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 flex items-center p-5">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900/60 via-indigo-900/70 to-purple-900/80"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-60"></div>
+            
+            <!-- Main Content -->
+            <div class="relative z-10 w-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-center gap-12">
+                        <!-- Welcome Content -->
+                        <div class="flex-1 text-center lg:text-left">
+                            <div class="mb-8">
+                                <span class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 backdrop-blur-md border border-violet-400/40 text-violet-200 rounded-full text-sm font-semibold tracking-wide shadow-xl">
+                                    🔐 Secure Access Portal
+                                </span>
+                            </div>
+                            
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-8 tracking-tight">
+                                <span class="bg-gradient-to-r from-white via-violet-200 to-fuchsia-200 bg-clip-text text-transparent drop-shadow-lg">Welcome</span>
+                                <span class="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-pink-300 bg-clip-text text-transparent block mt-2 drop-shadow-lg">Back</span>
+                            </h1>
+                            
+                            <p class="text-xl sm:text-2xl text-violet-100 font-light leading-relaxed mb-12 max-w-2xl mx-auto lg:mx-0 tracking-wide drop-shadow-md">
+                                Access your account to manage academic information, communicate with faculty, and stay connected with our school community.
+                            </p>
+
+                            <!-- Login Options -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                                <div class="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/25 text-center">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-white font-semibold text-sm">Students</h3>
+                                    <p class="text-violet-200 text-xs">Portal Access</p>
+                                </div>
+                                
+                                <div class="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/25 text-center">
+                                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-white font-semibold text-sm">Faculty</h3>
+                                    <p class="text-violet-200 text-xs">Faculty Portal</p>
+                                </div>
+                                
+                                <div class="bg-white/15 backdrop-blur-md rounded-xl p-4 border border-white/25 text-center">
+                                    <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-white font-semibold text-sm">Administration</h3>
+                                    <p class="text-violet-200 text-xs">Admin Panel</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div class="flex-1 max-w-md w-full">
+                            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-8 border border-white/25 shadow-2xl">
+                                <!-- Tabs -->
+                                <div class="flex mb-6 bg-white/10 rounded-lg p-1">
+                                    <button class="flex-1 py-2 px-4 rounded-md text-sm font-medium text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 transition-all duration-300" id="student-tab">
+                                        Student Login
+                                    </button>
+                                    <button class="flex-1 py-2 px-4 rounded-md text-sm font-medium text-violet-200 hover:text-white transition-all duration-300" id="staff-tab">
+                                        Faculty Login
+                                    </button>
+                                </div>
+
+                                <!-- Student Login Form -->
+                                <div id="student-form">
+                                    <div class="text-center mb-6">
+                                        <h2 class="text-2xl font-bold text-white mb-2">Student Portal</h2>
+                                        <p class="text-violet-200">Enter your credentials to access your account</p>
+                                    </div>
+
+                                    <form class="space-y-6">
+                                        <div>
+                                            <label for="student-id" class="block text-sm font-medium text-violet-200 mb-2">Student ID</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                    <svg class="h-5 w-5 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                                    </svg>
+                                                </div>
+                                                <input type="text" id="student-id" name="student-id" 
+                                                       class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent backdrop-blur-sm"
+                                                       placeholder="Enter your student ID">
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="password" class="block text-sm font-medium text-violet-200 mb-2">Password</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                    <svg class="h-5 w-5 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                                    </svg>
+                                                </div>
+                                                <input type="password" id="password" name="password" 
+                                                       class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent backdrop-blur-sm"
+                                                       placeholder="Enter your password">
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center">
+                                                <input id="remember-me" name="remember-me" type="checkbox" 
+                                                       class="h-4 w-4 text-violet-600 focus:ring-violet-500 border-white/20 rounded bg-white/10">
+                                                <label for="remember-me" class="ml-2 block text-sm text-violet-200">Remember me</label>
+                                            </div>
+                                            <div class="text-sm">
+                                                <a href="forgot-password.html" class="text-violet-300 hover:text-violet-200 transition-colors">Forgot password?</a>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" 
+                                                class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold py-3 px-4 rounded-lg hover:from-violet-700 hover:to-fuchsia-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                            <span class="flex items-center justify-center">
+                                                Sign In to Portal
+                                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Faculty Login Form (Hidden by default) -->
+                                <div id="staff-form" class="hidden">
+                                    <div class="text-center mb-6">
+                                        <h2 class="text-2xl font-bold text-white mb-2">Faculty Portal</h2>
+                                        <p class="text-violet-200">Faculty and administrative access</p>
+                                    </div>
+
+                                    <form class="space-y-6">
+                                        <div>
+                                            <label for="staff-email" class="block text-sm font-medium text-violet-200 mb-2">Email Address</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                    <svg class="h-5 w-5 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                                                    </svg>
+                                                </div>
+                                                <input type="email" id="staff-email" name="staff-email" 
+                                                       class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent backdrop-blur-sm"
+                                                       placeholder="Enter your email address">
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="staff-password" class="block text-sm font-medium text-violet-200 mb-2">Password</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                    <svg class="h-5 w-5 text-violet-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                                    </svg>
+                                                </div>
+                                                <input type="password" id="staff-password" name="staff-password" 
+                                                       class="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-violet-300 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent backdrop-blur-sm"
+                                                       placeholder="Enter your password">
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="staff-role" class="block text-sm font-medium text-violet-200 mb-2">Role</label>
+                                            <select id="staff-role" name="staff-role" 
+                                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-violet-400 focus:border-transparent backdrop-blur-sm">
+                                                <option value="">Select your role</option>
+                                                <option value="teacher">Teacher</option>
+                                                <option value="admin">Administrator</option>
+                                                <option value="support">Support Faculty</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="flex items-center justify-end">
+                                            <div class="text-sm">
+                                                <a href="forgot-password.html" class="text-violet-300 hover:text-violet-200 transition-colors">Forgot password?</a>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" 
+                                                class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold py-3 px-4 rounded-lg hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                            <span class="flex items-center justify-center">
+                                                Access Faculty Portal
+                                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Additional Links -->
+                                <div class="mt-6 space-y-3 text-center">
+                                    <!-- Student Registration Link -->
+                                    <div class="border-t border-white/20 pt-4 pb-4">
+                                        <p class="text-violet-200 text-sm mb-3">Don't have an account?</p>
+                                        <a href="student_signup.html" 
+                                           class="inline-flex items-center space-x-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                                            </svg>
+                                            <span>Create Student Account</span>
+                                        </a>
+                                    </div>
+                                    
+                                    <!-- Faculty Registration Link -->
+                                    <div class="border-t border-white/20 pt-4 pb-4">
+                                        <p class="text-violet-200 text-sm mb-3">Faculty Member?</p>
+                                        <a href="faculty-signup.html" 
+                                           class="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                            </svg>
+                                            <span>Create Faculty Account</span>
+                                        </a>
+                                    </div>
+                                    
+                                    <div class="border-t border-white/20 pt-4">
+                                        <p class="text-violet-200 text-sm mb-3">Need assistance?</p>
+                                        <div class="flex flex-col sm:flex-row gap-2 text-xs">
+                                            <a href="#" class="text-violet-300 hover:text-violet-200 transition-colors">Technical Support</a>
+                                            <span class="hidden sm:inline text-violet-400">•</span>
+                                            <a href="#" class="text-violet-300 hover:text-violet-200 transition-colors">Contact Admin</a>
+                                            <span class="hidden sm:inline text-violet-400">•</span>
+                                            <a href="#" class="text-violet-300 hover:text-violet-200 transition-colors">User Guide</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Access Links -->
+                            <div class="mt-6 text-center">
+                                <p class="text-violet-200 text-sm mb-4">Quick Access</p>
+                                <div class="flex justify-center space-x-4">
+                                    <a href="student.html" class="bg-white/15 backdrop-blur-md px-4 py-2 rounded-lg text-violet-200 hover:text-white hover:bg-white/25 transition-all duration-300 text-sm">
+                                        Student Portal
+                                    </a>
+                                    <a href="admission.html" class="bg-white/15 backdrop-blur-md px-4 py-2 rounded-lg text-violet-200 hover:text-white hover:bg-white/25 transition-all duration-300 text-sm">
+                                        Apply Now
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-violet-400/20 to-fuchsia-400/20 rounded-full blur-xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-r from-fuchsia-400/20 to-pink-400/20 rounded-full blur-xl animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-gradient-to-r from-purple-400/20 to-violet-400/20 rounded-full blur-xl animate-pulse" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/3 right-1/3 w-20 h-20 bg-gradient-to-r from-pink-400/15 to-rose-400/15 rounded-full blur-xl animate-pulse" style="animation-delay: 3s;"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Secure & Easy Access</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our login portal provides secure access to all school services and resources</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Security -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Secure Authentication</h3>
+                        <p class="text-gray-600">Multi-layer security ensures your data is protected with encrypted login protocols.</p>
+                    </div>
+
+                    <!-- Multi-Role Access -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Multi-Role Access</h3>
+                        <p class="text-gray-600">Separate portals for students, teachers, and administrators with role-based permissions.</p>
+                    </div>
+
+                    <!-- 24/7 Support -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 text-center">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-violet-500 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">24/7 Support</h3>
+                        <p class="text-gray-600">Round-the-clock technical support to help with login issues and account recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- School Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Government Public School</h3>
+                            <p class="text-sm text-gray-400">Secure Login Portal</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Providing secure and convenient access to our educational platform for all stakeholders.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-gray-300 hover:text-violet-300 transition-colors">Home</a></li>
+                        <li><a href="student.html" class="text-gray-300 hover:text-violet-300 transition-colors">Student Portal</a></li>
+                        <li><a href="admission.html" class="text-gray-300 hover:text-violet-300 transition-colors">Admissions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-violet-300 transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Get Help</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>📞 Support: (123) 456-7890</li>
+                        <li>✉️ help@school.edu</li>
+                        <li>💬 Live Chat Available</li>
+                        <li>🕒 24/7 Technical Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm">&copy; 2025 Government Public School. All rights reserved. | Secure Portal v2.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/school-system.js"></script>
+    <script>
+        // Page-specific JavaScript for login page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔐 Login page specific scripts loading...');
+            
+            // Tab switching functionality
+            const studentTab = document.getElementById('student-tab');
+            const staffTab = document.getElementById('staff-tab');
+            const studentForm = document.getElementById('student-form');
+            const staffForm = document.getElementById('staff-form');
+            
+            // Student tab click handler
+            if (studentTab) {
+                studentTab.addEventListener('click', function() {
+                    // Update tab styles
+                    studentTab.classList.add('bg-gradient-to-r', 'from-violet-600', 'to-fuchsia-600', 'text-white');
+                    studentTab.classList.remove('text-violet-200', 'hover:text-white');
+                    
+                    staffTab.classList.remove('bg-gradient-to-r', 'from-violet-600', 'to-fuchsia-600', 'text-white');
+                    staffTab.classList.add('text-violet-200', 'hover:text-white');
+                    
+                    // Show student form, hide staff form
+                    if (studentForm) studentForm.classList.remove('hidden');
+                    if (staffForm) staffForm.classList.add('hidden');
+                    
+                    console.log('✅ Switched to Student Login');
+                });
+            }
+            
+            // Faculty tab click handler
+            if (staffTab) {
+                staffTab.addEventListener('click', function() {
+                    // Update tab styles
+                    staffTab.classList.add('bg-gradient-to-r', 'from-violet-600', 'to-fuchsia-600', 'text-white');
+                    staffTab.classList.remove('text-violet-200', 'hover:text-white');
+                    
+                    studentTab.classList.remove('bg-gradient-to-r', 'from-violet-600', 'to-fuchsia-600', 'text-white');
+                    studentTab.classList.add('text-violet-200', 'hover:text-white');
+                    
+                    // Show staff form, hide student form
+                    if (staffForm) staffForm.classList.remove('hidden');
+                    if (studentForm) studentForm.classList.add('hidden');
+                    
+                    console.log('✅ Switched to Faculty Login');
+                });
+            }
+            
+            // Add data attributes to forms for the system to handle
+            const studentFormElement = document.querySelector('#student-form form');
+            const staffFormElement = document.querySelector('#staff-form form');
+            
+            if (studentFormElement) {
+                studentFormElement.setAttribute('data-login-form', 'student');
+                
+                // Add form submit handler for student login
+                studentFormElement.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Student login submitted');
+                    // Redirect to student portal
+                    window.location.href = 'student.html';
+                });
+            }
+            
+            if (staffFormElement) {
+                staffFormElement.setAttribute('data-login-form', 'staff');
+                
+                // Add form submit handler for faculty login
+                staffFormElement.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('Faculty login submitted');
+                    const role = document.getElementById('staff-role').value;
+                    
+                    // Redirect based on role
+                    if (role === 'teacher') {
+                        window.location.href = 'teacher.html';
+                    } else if (role === 'admin') {
+                        window.location.href = 'pages/admin.html';
+                    } else {
+                        window.location.href = 'faculty.html';
+                    }
+                });
+            }
+            
+            console.log('✅ Login page scripts ready!');
+        });
+    </script>
+</body>
+</html>

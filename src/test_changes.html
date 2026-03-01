@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Changes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        .scroll-test { max-height: 200px; overflow-y: auto; background: #f5f5f5; padding: 10px; }
+        .item { padding: 10px; margin: 5px 0; background: white; border-radius: 3px; }
+        .recent { background: linear-gradient(to right, #e3f2fd, #bbdefb); border-left: 4px solid #2196f3; }
+        .older { background: #f9f9f9; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <h1>Test Changes Verification</h1>
+    
+    <div class="test-section">
+        <h2>1. Schedule Scroll Test</h2>
+        <p>This should show recent schedules prominently and older ones in a scrollable area:</p>
+        
+        <div class="scroll-test">
+            <h4>Recent Schedules (Last 2)</h4>
+            <div class="item recent">Recent Schedule 1 - Mathematics - Room R001</div>
+            <div class="item recent">Recent Schedule 2 - English - Room R002</div>
+            
+            <h4>All Schedules (Scrollable)</h4>
+            <div class="item older">Older Schedule 1 - Science - Room L001</div>
+            <div class="item older">Older Schedule 2 - History - Room R003</div>
+            <div class="item older">Older Schedule 3 - Geography - Room R004</div>
+            <div class="item older">Older Schedule 4 - Physics - Room L002</div>
+            <div class="item older">Older Schedule 5 - Chemistry - Room L003</div>
+            <div class="item older">Older Schedule 6 - Biology - Room L004</div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Room Color Test</h2>
+        <p>This should show different colors for different room types:</p>
+        
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="padding: 10px; border-radius: 5px; background: #d1fae5; color: #065f46; border: 2px solid #10b981;">
+                📚 Classroom - Green
+            </div>
+            <div style="padding: 10px; border-radius: 5px; background: #dbeafe; color: #1e40af; border: 2px solid #3b82f6;">
+                🔬 Laboratory - Blue
+            </div>
+            <div style="padding: 10px; border-radius: 5px; background: #fed7aa; color: #9a3412; border: 2px solid #f97316;">
+                🏢 Other Facility - Orange
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Console Test</h2>
+        <p>Check the browser console (F12) for debug messages:</p>
+        <button onclick="testConsole()">Test Console Messages</button>
+        <div id="console-output"></div>
+    </div>
+    
+    <script>
+        function testConsole() {
+            console.log('🔄 Loading schedules list...');
+            console.log('📊 Found schedules: 5');
+            console.log('🏠 Room R001: category="classroom" -> normalized="classroom" -> color="green"');
+            console.log('🏠 Room L001: category="lab" -> normalized="lab" -> color="blue"');
+            console.log('🏠 Room A001: category="other" -> normalized="other" -> color="orange"');
+            
+            document.getElementById('console-output').innerHTML = 
+                '<p style="color: green;">✅ Console messages sent! Check browser console (F12) to see them.</p>';
+        }
+        
+        // Auto-run console test
+        setTimeout(testConsole, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "school-routine-management",
+  "version": "1.0.0",
+  "description": "A comprehensive school routine management system",
+  "scripts": {
+    "dev": "npx -y @tailwindcss/cli@latest -i ./input.css -o ./output.css --watch",
+    "build": "npx -y @tailwindcss/cli@latest -i ./input.css -o ./output.css --minify",
+    "serve": "npx http-server . -p 3000",
+    "start": "npx -y @tailwindcss/cli@latest -i ./input.css -o ./output.css --watch"
+  },
+  "dependencies": {
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "keywords": ["school", "routine", "management", "education", "timetable"],
+  "author": "School Management Team",
+  "license": "MIT" 
+  
+}

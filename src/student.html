@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Government Public School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Government Public School</h1>
+                            <p class="text-xs sm:text-sm text-gray-600">Student Portal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="student.html" class="text-blue-600 bg-blue-100 px-3 py-2 rounded-md text-sm font-medium">Student Portal</a>
+                        <a href="teacher.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Faculty Portal</a>
+                        <a href="login.html" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Login</a>
+                        <a href="admission.html" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-blue-700 hover:to-cyan-700 transition-all duration-300">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-blue-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 flex items-center">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900/60 via-blue-900/70 to-slate-900/80"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-60"></div>
+            
+            <!-- Main Content -->
+            <div class="relative z-10 w-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                    <div class="text-center mb-16">
+                        <div class="mb-8">
+                            <span class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 backdrop-blur-md border border-blue-400/40 text-blue-200 rounded-full text-sm font-semibold tracking-wide shadow-xl">
+                                🎓 Student Portal Access
+                            </span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-8 tracking-tight">
+                            <span class="bg-gradient-to-r from-white via-blue-200 to-cyan-200 bg-clip-text text-transparent drop-shadow-lg">Student</span>
+                            <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-300 bg-clip-text text-transparent block mt-2 drop-shadow-lg">Dashboard</span>
+                        </h1>
+                        
+                        <p class="text-xl sm:text-2xl text-blue-100 font-light leading-relaxed mb-12 max-w-3xl mx-auto tracking-wide drop-shadow-md">
+                            Your personalized learning hub for academic success, progress tracking, and educational excellence
+                        </p>
+                    </div>
+
+                    <!-- Quick Access Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                        <!-- My Classes -->
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl cursor-pointer">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">My Classes</h3>
+                            <p class="text-blue-200 text-sm">View your class schedule, subjects, and teachers</p>
+                        </div>
+
+                        <!-- Assignments -->
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl cursor-pointer">
+                            <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Assignments</h3>
+                            <p class="text-blue-200 text-sm">Track and submit your homework and projects</p>
+                        </div>
+
+                        <!-- Grades & Progress -->
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl cursor-pointer">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Grades & Progress</h3>
+                            <p class="text-blue-200 text-sm">Monitor your academic performance and GPA</p>
+                        </div>
+
+                        <!-- Study Resources -->
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl cursor-pointer">
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-2">Study Resources</h3>
+                            <p class="text-blue-200 text-sm">Access learning materials, notes, and videos</p>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-16">
+                        <div class="text-center">
+                            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl">
+                                <div class="text-3xl sm:text-4xl font-black text-blue-300 mb-3 tracking-tight">3.85</div>
+                                <div class="text-sm text-blue-200 uppercase tracking-widest font-semibold">Current GPA</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl">
+                                <div class="text-3xl sm:text-4xl font-black text-emerald-400 mb-3 tracking-tight">92%</div>
+                                <div class="text-sm text-blue-200 uppercase tracking-widest font-semibold">Attendance</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl">
+                                <div class="text-3xl sm:text-4xl font-black text-cyan-400 mb-3 tracking-tight">7</div>
+                                <div class="text-sm text-blue-200 uppercase tracking-widest font-semibold">Pending Tasks</div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-white/15 backdrop-blur-md rounded-2xl p-6 border border-white/25 hover:bg-white/25 transition-all duration-300 hover:scale-105 shadow-xl">
+                                <div class="text-3xl sm:text-4xl font-black text-amber-400 mb-3 tracking-tight">28h</div>
+                                <div class="text-sm text-blue-200 uppercase tracking-widest font-semibold">Study Hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                        <a href="login.html" class="group inline-flex items-center justify-center px-10 py-5 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold text-lg rounded-2xl hover:from-blue-700 hover:to-cyan-700 transition-all duration-300 shadow-2xl hover:shadow-blue-500/30 transform hover:-translate-y-2 border border-blue-500/50">
+                            Access Student Portal
+                            <svg class="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#features" class="group inline-flex items-center justify-center px-10 py-5 bg-white/15 backdrop-blur-md text-white font-bold text-lg rounded-2xl border-2 border-white/30 hover:bg-white/25 hover:border-white/50 transition-all duration-300 shadow-xl">
+                            <span>Student Resources</span>
+                            <svg class="ml-3 w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Elements -->
+            <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-blue-400/20 to-cyan-400/20 rounded-full blur-xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-gradient-to-r from-cyan-400/20 to-blue-400/20 rounded-full blur-xl animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-24 h-24 bg-gradient-to-r from-indigo-400/20 to-blue-400/20 rounded-full blur-xl animate-pulse" style="animation-delay: 2s;"></div>
+        </section>
+
+        <!-- Student Features Section -->
+        <section id="features" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Student Portal Features</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Comprehensive digital tools designed to enhance your learning experience</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Academic Dashboard -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Academic Dashboard</h3>
+                        <p class="text-gray-600">Track your academic progress, GPA, and performance analytics in real-time.</p>
+                    </div>
+
+                    <!-- Assignment Tracker -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Assignment Tracker</h3>
+                        <p class="text-gray-600">Never miss a deadline with our comprehensive assignment tracking system.</p>
+                    </div>
+
+                    <!-- Digital Library -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Digital Library</h3>
+                        <p class="text-gray-600">Access thousands of e-books, research papers, and study materials online.</p>
+                    </div>
+
+                    <!-- Attendance Monitor -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Attendance Monitor</h3>
+                        <p class="text-gray-600">View your attendance records and receive alerts for low attendance.</p>
+                    </div>
+
+                    <!-- Exam Schedule -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Exam Schedule</h3>
+                        <p class="text-gray-600">Stay updated with exam dates, syllabi, and important announcements.</p>
+                    </div>
+
+                    <!-- Class Timetable -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Class Timetable</h3>
+                        <p class="text-gray-600">View your personalized class schedule with room and teacher details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Tools & Resources Section -->
+        <section class="py-16 sm:py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Learning Tools & Resources</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Everything you need for academic success in one place</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Study Resources -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Study Resources</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Video Lectures</h4>
+                                    <p class="text-gray-600 text-sm">Access recorded lectures and educational videos anytime</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Study Notes</h4>
+                                    <p class="text-gray-600 text-sm">Download comprehensive notes for all subjects</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Practice Tests</h4>
+                                    <p class="text-gray-600 text-sm">Test your knowledge with interactive quizzes and mock exams</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Reference Materials</h4>
+                                    <p class="text-gray-600 text-sm">Browse textbooks, journals, and academic papers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Features -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Interactive Features</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-900 mb-2">📊 Performance Analytics</h4>
+                                <p class="text-gray-600 text-sm">Visualize your progress with detailed charts and insights</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-900 mb-2">💬 Discussion Forums</h4>
+                                <p class="text-gray-600 text-sm">Collaborate with classmates and ask questions</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-900 mb-2">🎯 Goal Tracking</h4>
+                                <p class="text-gray-600 text-sm">Set academic goals and monitor your achievements</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-gray-900 mb-2">📱 Mobile Access</h4>
+                                <p class="text-gray-600 text-sm">Learn on-the-go with our mobile-friendly platform</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Section -->
+        <section class="py-16 sm:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Student Success Stories</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Real achievements from our student community</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Achievement 1 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-xl border-2 border-blue-200">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-trophy text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">98% Average</h3>
+                            <p class="text-gray-600">150+ students achieved above 95% marks</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-8 rounded-xl border-2 border-emerald-200">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Top University</h3>
+                            <p class="text-gray-600">85% students admitted to top universities</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-8 rounded-xl border-2 border-purple-200">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-award text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Scholarships</h3>
+                            <p class="text-gray-600">$2M+ in scholarships earned by students</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- School Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-cyan-600 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Government Public School</h3>
+                            <p class="text-sm text-gray-400">Student Portal</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">Empowering students with comprehensive digital tools for exceptional academic excellence and personal growth.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-gray-300 hover:text-blue-300 transition-colors">Home</a></li>
+                        <li><a href="teacher.html" class="text-gray-300 hover:text-blue-300 transition-colors">Faculty Portal</a></li>
+                        <li><a href="admission.html" class="text-gray-300 hover:text-blue-300 transition-colors">Admissions</a></li>
+                        <li><a href="login.html" class="text-gray-300 hover:text-blue-300 transition-colors">Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Student Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>📞 Students: (123) 456-7890</li>
+                        <li>✉️ students@school.edu</li>
+                        <li>💬 Academic Counseling</li>
+                        <li>🎓 Study Resources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm">&copy; 2025 Government Public School. Empowering Students Worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/school-system.js"></script>
+    <script>
+        // Page-specific JavaScript for student page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎓 Student page specific scripts loading...');
+            
+            console.log('✅ Student page scripts ready!');
+        });
+    </script>
+</body>
+</html>

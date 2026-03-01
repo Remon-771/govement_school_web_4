@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Government Public School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .sidebar-hidden { transform: translateX(-100%); }
+        .modal-hidden { opacity: 0; pointer-events: none; }
+        .notification-toast {
+            animation: slideInRight 0.3s ease-out;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Toggle -->
+                <div class="flex items-center">
+                    <button id="sidebarToggle" class="mr-4 p-2 rounded-lg hover:bg-gray-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-xl flex items-center justify-center mr-3">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900">Student Dashboard</h1>
+                            <p class="text-sm text-gray-600">Government Public School</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile & Notifications -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <button id="notificationBtn" class="relative p-2 rounded-lg hover:bg-gray-100">
+                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5-5 5-5h-5m-6 10v-4a6 6 0 10-12 0v4h12zm6 0a3 3 0 01-3 3H6a3 3 0 01-3-3"></path>
+                        </svg>
+                        <span id="notificationBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 items-center justify-center hidden">3</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100">
+                            <div id="userAvatar" class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                                SU
+                            </div>
+                            <span id="userName" class="text-gray-700 font-medium hidden sm:block">Student User</span>
+                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <!-- User Dropdown -->
+                        <div id="userDropdown" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile Settings</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Change Password</a>
+                            <hr class="my-2">
+                            <a href="login.html" class="block px-4 py-2 text-red-600 hover:bg-gray-100">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white/80 backdrop-blur-md shadow-lg transform transition-transform duration-300 mt-16">
+            <div class="p-6">
+                <!-- Quick Stats -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Quick Overview</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg">
+                            <span class="text-sm text-gray-600">Current GPA</span>
+                            <span id="currentGPA" class="font-bold text-blue-600">3.85</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg">
+                            <span class="text-sm text-gray-600">Attendance</span>
+                            <span id="attendanceRate" class="font-bold text-green-600">94%</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg">
+                            <span class="text-sm text-gray-600">Pending Tasks</span>
+                            <span id="pendingTasks" class="font-bold text-orange-600">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-2">
+                    <button class="nav-item w-full text-left px-4 py-3 bg-violet-100 text-violet-700 rounded-lg font-medium" data-section="dashboard">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button class="nav-item w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg" data-section="progress">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                        Academic Progress
+                    </button>
+                    <button class="nav-item w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg" data-section="assignments">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                        </svg>
+                        Assignments
+                    </button>
+                    <button class="nav-item w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg" data-section="communication">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        Communication
+                    </button>
+                    <button class="nav-item w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg" data-section="resources">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Digital Resources
+                    </button>
+                    <button class="nav-item w-full text-left px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg" data-section="schedule">
+                        <svg class="w-5 h-5 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        Smart Scheduling
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-0 lg:ml-64 p-6 transition-all duration-300">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back!</h2>
+                    <p class="text-gray-600">Here's what's happening with your studies today.</p>
+                </div>
+
+                <!-- Quick Action Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                            <span class="text-2xl font-bold text-blue-600">3.85</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Current GPA</h3>
+                        <p class="text-sm text-gray-600">+0.12 from last semester</p>
+                    </div>
+
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-2xl font-bold text-green-600">94%</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Attendance Rate</h3>
+                        <p class="text-sm text-gray-600">Excellent attendance</p>
+                    </div>
+
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-2xl font-bold text-orange-600">5</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Due Assignments</h3>
+                        <p class="text-sm text-gray-600">2 due this week</p>
+                    </div>
+
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-violet-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5-5 5-5h-5m-6 10v-4a6 6 0 10-12 0v4h12zm6 0a3 3 0 01-3 3H6a3 3 0 01-3-3"></path>
+                                </svg>
+                            </div>
+                            <span class="text-2xl font-bold text-purple-600">3</span>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 mb-1">New Messages</h3>
+                        <p class="text-sm text-gray-600">From teachers</p>
+                    </div>
+                </div>
+
+                <!-- Today's Schedule & Recent Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Today's Schedule -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Today's Schedule</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white font-semibold mr-4">
+                                    9:00
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Mathematics</h4>
+                                    <p class="text-sm text-gray-600">Room 201 • Mr. Johnson</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                                <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center text-white font-semibold mr-4">
+                                    11:00
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Physics</h4>
+                                    <p class="text-sm text-gray-600">Lab 1 • Dr. Smith</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-purple-50 rounded-lg">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center text-white font-semibold mr-4">
+                                    2:00
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Chemistry</h4>
+                                    <p class="text-sm text-gray-600">Lab 2 • Ms. Brown</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-900">Physics Lab Report submitted</p>
+                                    <p class="text-xs text-gray-600">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-900">Math Quiz Grade: A-</p>
+                                    <p class="text-xs text-gray-600">Yesterday</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-900">New message from Mr. Johnson</p>
+                                    <p class="text-xs text-gray-600">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Deadlines -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Upcoming Deadlines</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border-l-4 border-red-500 pl-4 py-2">
+                            <h4 class="font-medium text-gray-900">Chemistry Lab Report</h4>
+                            <p class="text-sm text-gray-600">Due: Oct 12, 2025</p>
+                            <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">Urgent</span>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-4 py-2">
+                            <h4 class="font-medium text-gray-900">Math Assignment #5</h4>
+                            <p class="text-sm text-gray-600">Due: Oct 15, 2025</p>
+                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Soon</span>
+                        </div>
+                        <div class="border-l-4 border-green-500 pl-4 py-2">
+                            <h4 class="font-medium text-gray-900">History Essay</h4>
+                            <p class="text-sm text-gray-600">Due: Oct 20, 2025</p>
+                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">On track</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Progress Section -->
+            <div id="progress-section" class="content-section hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Academic Progress</h2>
+                    <p class="text-gray-600">Track your academic performance and growth over time.</p>
+                </div>
+
+                <!-- GPA & Performance Overview -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- GPA Chart -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">GPA Trend</h3>
+                        <div class="h-64">
+                            <canvas id="gpaChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Subject Performance -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Subject Performance</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium text-gray-700">Mathematics</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-500 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-blue-600">A-</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium text-gray-700">Physics</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-green-600">B+</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium text-gray-700">Chemistry</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-500 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-purple-600">B+</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium text-gray-700">English</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-orange-500 h-2 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-orange-600">B</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-medium text-gray-700">History</span>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-32 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-500 h-2 rounded-full" style="width: 82%"></div>
+                                    </div>
+                                    <span class="text-sm font-semibold text-red-600">B</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance & Recent Grades -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Attendance Tracker -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Attendance Overview</h3>
+                        <div class="text-center mb-6">
+                            <div class="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full text-white">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold">94%</div>
+                                    <div class="text-sm">Present</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="p-3 bg-green-50 rounded-lg">
+                                <div class="text-lg font-semibold text-green-600">188</div>
+                                <div class="text-sm text-gray-600">Days Present</div>
+                            </div>
+                            <div class="p-3 bg-red-50 rounded-lg">
+                                <div class="text-lg font-semibold text-red-600">12</div>
+                                <div class="text-sm text-gray-600">Days Absent</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Grades -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Recent Grades</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Math Quiz #8</h4>
+                                    <p class="text-sm text-gray-600">Oct 8, 2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-blue-500 text-white rounded-full text-sm font-semibold">A-</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Physics Lab Report</h4>
+                                    <p class="text-sm text-gray-600">Oct 5, 2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-green-500 text-white rounded-full text-sm font-semibold">A</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Chemistry Test</h4>
+                                    <p class="text-sm text-gray-600">Oct 3, 2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-purple-500 text-white rounded-full text-sm font-semibold">B+</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-orange-50 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">English Essay</h4>
+                                    <p class="text-sm text-gray-600">Sep 30, 2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-orange-500 text-white rounded-full text-sm font-semibold">B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignments Section -->
+            <div id="assignments-section" class="content-section hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Assignment Management</h2>
+                    <p class="text-gray-600">View, submit, and track your assignments.</p>
+                </div>
+
+                <!-- Assignment Filters -->
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button class="px-4 py-2 bg-violet-500 text-white rounded-lg font-medium">All Assignments</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Pending</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Submitted</button>
+                    <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Graded</button>
+                </div>
+
+                <!-- Assignments List -->
+                <div class="space-y-6">
+                    <!-- Pending Assignment -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border-l-4 border-red-500 shadow-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Chemistry Lab Report</h3>
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs font-medium">Due Soon</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Complete the analysis of chemical reactions and submit a detailed report with observations and conclusions.</p>
+                                <div class="flex items-center space-x-6 text-sm text-gray-500">
+                                    <span>📚 Chemistry</span>
+                                    <span>📅 Due: Oct 12, 2025</span>
+                                    <span>⏰ 2 days left</span>
+                                    <span>📄 PDF Format</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Submit</button>
+                                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Another Assignment -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border-l-4 border-yellow-500 shadow-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Math Assignment #5</h3>
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-medium">In Progress</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Solve problems related to trigonometry and calculus. Show all working steps clearly.</p>
+                                <div class="flex items-center space-x-6 text-sm text-gray-500">
+                                    <span>📊 Mathematics</span>
+                                    <span>📅 Due: Oct 15, 2025</span>
+                                    <span>⏰ 5 days left</span>
+                                    <span>📝 Written + Upload</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Continue</button>
+                                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed Assignment -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border-l-4 border-green-500 shadow-lg">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Physics Lab Report</h3>
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-medium">Graded</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">Analysis of motion and forces in mechanical systems with experimental data.</p>
+                                <div class="flex items-center space-x-6 text-sm text-gray-500">
+                                    <span>⚡ Physics</span>
+                                    <span>✅ Submitted: Oct 5, 2025</span>
+                                    <span>🎯 Grade: A</span>
+                                    <span>💬 Feedback Available</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">View Grade</button>
+                                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communication Section -->
+            <div id="communication-section" class="content-section hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Communication Hub</h2>
+                    <p class="text-gray-600">Stay connected with teachers, classmates, and school announcements.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Messages -->
+                    <div class="lg:col-span-2 bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-900">Messages</h3>
+                            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">New Message</button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- Message Item -->
+                            <div class="flex items-start space-x-3 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 cursor-pointer">
+                                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                    MJ
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-medium text-gray-900">Mr. Johnson</h4>
+                                        <span class="text-sm text-gray-500">2 hours ago</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Great work on your math quiz! Keep up the excellent progress.</p>
+                                </div>
+                                <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                                <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                    DS
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-medium text-gray-900">Dr. Smith</h4>
+                                        <span class="text-sm text-gray-500">1 day ago</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Physics lab materials for next week's experiment are now available.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                    SC
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-medium text-gray-900">Student Council</h4>
+                                        <span class="text-sm text-gray-500">2 days ago</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">Reminder: Annual science fair registration deadline is approaching.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Announcements & Quick Actions -->
+                    <div class="space-y-6">
+                        <!-- Announcements -->
+                        <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">Announcements</h3>
+                            <div class="space-y-3">
+                                <div class="p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+                                    <h4 class="font-medium text-gray-900 text-sm">Midterm Exam Schedule</h4>
+                                    <p class="text-gray-600 text-xs mt-1">Check your exam timetable for November 2025</p>
+                                </div>
+                                <div class="p-3 bg-green-50 border-l-4 border-green-400 rounded">
+                                    <h4 class="font-medium text-gray-900 text-sm">Science Fair 2025</h4>
+                                    <p class="text-gray-600 text-xs mt-1">Registration now open until October 25</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 border-l-4 border-blue-400 rounded">
+                                    <h4 class="font-medium text-gray-900 text-sm">Library Hours Extended</h4>
+                                    <p class="text-gray-600 text-xs mt-1">Now open until 8 PM on weekdays</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                            <div class="space-y-3">
+                                <button class="w-full p-3 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 text-left">
+                                    <div class="flex items-center">
+                                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-8.5a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"></path>
+                                        </svg>
+                                        Contact Teacher
+                                    </div>
+                                </button>
+                                <button class="w-full p-3 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 text-left">
+                                    <div class="flex items-center">
+                                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2v-6a2 2 0 012-2h8z"></path>
+                                        </svg>
+                                        Join Study Group
+                                    </div>
+                                </button>
+                                <button class="w-full p-3 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100 text-left">
+                                    <div class="flex items-center">
+                                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        Ask Question
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Resources Section -->
+            <div id="resources-section" class="content-section hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Digital Resources</h2>
+                    <p class="text-gray-600">Access textbooks, videos, and educational materials from our digital library.</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <input type="text" placeholder="Search resources..." class="w-full pl-12 pr-4 py-3 bg-white/70 backdrop-blur-sm border border-white/20 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-violet-400">
+                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Resource Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Textbooks -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Digital Textbooks</h3>
+                        <p class="text-gray-600 mb-4">Access all your course textbooks online</p>
+                        <div class="text-sm text-gray-500">25 books available</div>
+                    </div>
+
+                    <!-- Video Library -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M19 10a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Video Lectures</h3>
+                        <p class="text-gray-600 mb-4">Watch recorded lectures and tutorials</p>
+                        <div class="text-sm text-gray-500">150+ videos</div>
+                    </div>
+
+                    <!-- Study Materials -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg hover:shadow-xl transition-all">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Study Materials</h3>
+                        <p class="text-gray-600 mb-4">Notes, worksheets, and practice tests</p>
+                        <div class="text-sm text-gray-500">200+ resources</div>
+                    </div>
+                </div>
+
+                <!-- Recent Resources -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Recently Accessed</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-4 p-3 bg-blue-50 rounded-lg hover:bg-blue-100 cursor-pointer">
+                            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">Calculus Textbook - Chapter 5</h4>
+                                <p class="text-sm text-gray-600">Mathematics • Last accessed 2 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-3 bg-green-50 rounded-lg hover:bg-green-100 cursor-pointer">
+                            <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">Physics: Laws of Motion</h4>
+                                <p class="text-sm text-gray-600">Video Lecture • Last accessed yesterday</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 p-3 bg-purple-50 rounded-lg hover:bg-purple-100 cursor-pointer">
+                            <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">Chemistry Practice Test</h4>
+                                <p class="text-sm text-gray-600">Study Material • Last accessed 2 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Scheduling Section -->
+            <div id="schedule-section" class="content-section hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Smart Scheduling</h2>
+                    <p class="text-gray-600">View class timetables, exam schedules, and important academic dates.</p>
+                </div>
+
+                <!-- Week Navigation -->
+                <div class="flex items-center justify-between mb-6">
+                    <button class="flex items-center space-x-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        <span>Previous Week</span>
+                    </button>
+                    <h3 class="text-xl font-semibold text-gray-900">October 10-16, 2025</h3>
+                    <button class="flex items-center space-x-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                        <span>Next Week</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Weekly Schedule -->
+                <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-7 gap-4">
+                        <!-- Days of the week -->
+                        <div class="lg:col-span-7 grid grid-cols-7 gap-2 mb-4">
+                            <div class="text-center font-semibold text-gray-700 p-2">Mon</div>
+                            <div class="text-center font-semibold text-gray-700 p-2">Tue</div>
+                            <div class="text-center font-semibold text-gray-700 p-2 bg-blue-100 rounded-lg">Wed</div>
+                            <div class="text-center font-semibold text-gray-700 p-2">Thu</div>
+                            <div class="text-center font-semibold text-gray-700 p-2">Fri</div>
+                            <div class="text-center font-semibold text-gray-700 p-2">Sat</div>
+                            <div class="text-center font-semibold text-gray-700 p-2">Sun</div>
+                        </div>
+
+                        <!-- Time slots for today (Wednesday) -->
+                        <div class="lg:col-span-7 space-y-2">
+                            <div class="grid grid-cols-7 gap-2">
+                                <div class="col-start-3 bg-blue-500 text-white p-3 rounded-lg">
+                                    <div class="font-semibold text-sm">Mathematics</div>
+                                    <div class="text-xs">9:00 - 10:30</div>
+                                    <div class="text-xs">Room 201</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2">
+                                <div class="col-start-3 bg-green-500 text-white p-3 rounded-lg">
+                                    <div class="font-semibold text-sm">Physics Lab</div>
+                                    <div class="text-xs">11:00 - 12:30</div>
+                                    <div class="text-xs">Lab 1</div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2">
+                                <div class="col-start-3 bg-purple-500 text-white p-3 rounded-lg">
+                                    <div class="font-semibold text-sm">Chemistry</div>
+                                    <div class="text-xs">2:00 - 3:30</div>
+                                    <div class="text-xs">Lab 2</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Exams -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Upcoming Exams</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-red-50 border-l-4 border-red-500 rounded">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Chemistry Midterm</h4>
+                                    <p class="text-sm text-gray-600">November 5, 2025 • 2:00 PM</p>
+                                </div>
+                                <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded-full">High Priority</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-blue-50 border-l-4 border-blue-500 rounded">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Math Test</h4>
+                                    <p class="text-sm text-gray-600">November 8, 2025 • 10:00 AM</p>
+                                </div>
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Medium Priority</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-green-50 border-l-4 border-green-500 rounded">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Physics Quiz</h4>
+                                    <p class="text-sm text-gray-600">November 12, 2025 • 11:00 AM</p>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Low Priority</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Dates -->
+                    <div class="bg-white/70 backdrop-blur-sm rounded-xl p-6 border border-white/20 shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Important Dates</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg">
+                                <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center text-white font-semibold text-sm">
+                                    25
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Science Fair Registration Deadline</h4>
+                                    <p class="text-sm text-gray-600">October 25, 2025</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-orange-50 rounded-lg">
+                                <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center text-white font-semibold text-sm">
+                                    30
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Fall Break Begins</h4>
+                                    <p class="text-sm text-gray-600">October 30, 2025</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg">
+                                <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center text-white font-semibold text-sm">
+                                    15
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Parent-Teacher Conference</h4>
+                                    <p class="text-sm text-gray-600">November 15, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notifications Panel (Hidden) -->
+    <div id="notificationPanel" class="fixed right-4 top-20 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 z-50 hidden">
+        <div class="p-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900">Notifications</h3>
+                <button id="closeNotifications" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="max-h-80 overflow-y-auto">
+            <div class="p-3 border-b border-gray-100 hover:bg-gray-50">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">New assignment posted</p>
+                        <p class="text-xs text-gray-600">Chemistry Lab Report due Oct 12</p>
+                        <p class="text-xs text-gray-500">2 hours ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-b border-gray-100 hover:bg-gray-50">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Grade posted</p>
+                        <p class="text-xs text-gray-600">Math Quiz #8 - Grade: A-</p>
+                        <p class="text-xs text-gray-500">5 hours ago</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 hover:bg-gray-50">
+                <div class="flex items-start space-x-3">
+                    <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-900">Announcement</p>
+                        <p class="text-xs text-gray-600">Science Fair registration deadline reminder</p>
+                        <p class="text-xs text-gray-500">1 day ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/school-system.js"></script>
+    <script>
+        // Student Dashboard JavaScript
+        class StudentDashboard {
+            constructor() {
+                this.currentSection = 'dashboard';
+                this.currentUser = null;
+                this.init();
+            }
+
+            init() {
+                this.loadCurrentUser();
+                this.setupEventListeners();
+                this.setupCharts();
+                this.showSection('dashboard');
+                this.updateUserInfo();
+            }
+
+            loadCurrentUser() {
+                const userData = localStorage.getItem('currentUser');
+                if (userData) {
+                    this.currentUser = JSON.parse(userData);
+                } else {
+                    // Redirect to login if no user
+                    window.location.href = 'login.html';
+                }
+            }
+
+            updateUserInfo() {
+                if (this.currentUser) {
+                    const nameElement = document.getElementById('userName');
+                    const avatarElement = document.getElementById('userAvatar');
+                    
+                    if (nameElement) {
+                        nameElement.textContent = this.currentUser.name;
+                    }
+                    
+                    if (avatarElement) {
+                        const initials = this.currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                        avatarElement.textContent = initials;
+                    }
+                }
+            }
+
+            setupEventListeners() {
+                // Sidebar toggle
+                const sidebarToggle = document.getElementById('sidebarToggle');
+                const sidebar = document.getElementById('sidebar');
+                
+                sidebarToggle?.addEventListener('click', () => {
+                    sidebar.classList.toggle('sidebar-hidden');
+                });
+
+                // Navigation items
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        const section = e.target.dataset.section;
+                        this.showSection(section);
+                        this.updateActiveNav(e.target);
+                    });
+                });
+
+                // User dropdown
+                const userMenuBtn = document.getElementById('userMenuBtn');
+                const userDropdown = document.getElementById('userDropdown');
+                
+                userMenuBtn?.addEventListener('click', () => {
+                    userDropdown.classList.toggle('hidden');
+                });
+
+                // Notifications
+                const notificationBtn = document.getElementById('notificationBtn');
+                const notificationPanel = document.getElementById('notificationPanel');
+                const closeNotifications = document.getElementById('closeNotifications');
+                
+                notificationBtn?.addEventListener('click', () => {
+                    notificationPanel.classList.toggle('hidden');
+                });
+
+                closeNotifications?.addEventListener('click', () => {
+                    notificationPanel.classList.add('hidden');
+                });
+
+                // Show notification badge
+                const badge = document.getElementById('notificationBadge');
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                }
+
+                // Close dropdowns when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!userMenuBtn?.contains(e.target)) {
+                        userDropdown?.classList.add('hidden');
+                    }
+                    if (!notificationBtn?.contains(e.target) && !notificationPanel?.contains(e.target)) {
+                        notificationPanel?.classList.add('hidden');
+                    }
+                });
+            }
+
+            showSection(sectionName) {
+                // Hide all sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = document.getElementById(`${sectionName}-section`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                    this.currentSection = sectionName;
+                }
+            }
+
+            updateActiveNav(activeItem) {
+                // Remove active styles from all nav items
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('bg-violet-100', 'text-violet-700');
+                    item.classList.add('text-gray-600', 'hover:bg-gray-100');
+                });
+
+                // Add active styles to clicked item
+                activeItem.classList.add('bg-violet-100', 'text-violet-700');
+                activeItem.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            }
+
+            setupCharts() {
+                // GPA Trend Chart
+                const gpaCtx = document.getElementById('gpaChart');
+                if (gpaCtx && typeof Chart !== 'undefined') {
+                    new Chart(gpaCtx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Sep 2024', 'Oct 2024', 'Nov 2024', 'Dec 2024', 'Jan 2025', 'Feb 2025', 'Mar 2025', 'Apr 2025', 'May 2025', 'Sep 2025'],
+                            datasets: [{
+                                label: 'GPA',
+                                data: [3.2, 3.4, 3.6, 3.5, 3.7, 3.8, 3.75, 3.9, 3.85, 3.85],
+                                borderColor: 'rgb(99, 102, 241)',
+                                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                tension: 0.4,
+                                fill: true
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: false,
+                                    min: 2.0,
+                                    max: 4.0
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.studentDashboard = new StudentDashboard();
+        });
+
+        // Modal functions
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('modal-hidden');
+            }
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('modal-hidden');
+            }
+        }
+    </script>
+</body>
+</html>
