@@ -1,5 +1,36 @@
+# Dependencies
 node_modules/
+
+# IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Build artifacts (keep output.css for git, but ignore other temp files)
+*.tmp
+*.temp
+
+# Netlify
+.netlify/
+.env
+.env.local
+.env.production
+
+# Test files
+test_*.html
+
+# Backup files
+*.backup
+*.bak
+old/

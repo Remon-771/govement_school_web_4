@@ -316,6 +316,48 @@ npx live-server
 - [ ] CI/CD pipeline
 - [ ] Docker containerization
 
+## 🌐 Deployment
+
+### Netlify Deployment (Recommended)
+
+This project is pre-configured for one-click deployment to Netlify!
+
+#### Quick Deploy Steps:
+1. Push your code to a Git repository (GitHub, GitLab, or Bitbucket)
+2. Go to [Netlify](https://app.netlify.com)
+3. Click "Add new site" → "Import an existing project"
+4. Select your repository
+5. Netlify will automatically detect the configuration
+6. Click "Deploy site"
+
+#### Configuration:
+- **Build Command**: `npm run build`
+- **Publish Directory**: `src`
+- **Node Version**: 18
+
+The project includes:
+- ✅ `netlify.toml` - Pre-configured deployment settings
+- ✅ Security headers and caching rules
+- ✅ Optimized build process
+- ✅ Production-ready CSS compilation
+
+📖 **Detailed Instructions**: See [DEPLOYMENT.md](DEPLOYMENT.md) for complete deployment guide
+
+### Other Hosting Options
+
+#### GitHub Pages
+```bash
+# Build the CSS
+cd src && npm run build
+
+# Deploy src folder as root
+```
+
+#### Static Hosting (Vercel, Render, etc.)
+- Set base directory to `src`
+- Run `npm run build` during deployment
+- Serve all files from `src` directory
+
 ## 🤝 Contributing
 
 ### Development Guidelines
